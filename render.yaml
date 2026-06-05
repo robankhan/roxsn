@@ -1,0 +1,16 @@
+# ============================================================
+# ROXSN Render Configuration
+# ============================================================
+services:
+  - type: web
+    name: roxsn-proxy
+    runtime: image
+    repo: https://github.com/YOUR_ORG/roxsn-proxy
+    dockerfilePath: ./hosting/render-proxy/Dockerfile
+    envVars:
+      - key: ROXSN_DATABASE_URL
+        sync: false  # Set manually in Render dashboard
+      - key: PORT
+        value: 8080
+    healthCheckPath: /health
+    autoDeploy: true
